@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pardalos Photos 360 Booth</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #7b245d 0%, #35133c 42%, #100916 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 22px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(18, 10, 28, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #e3c67a;
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 0 0 10px;
+    }
+
+    .message {
+      color: #d7d1dc;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    video {
+      display: none;
+      width: 100%;
+      max-height: 480px;
+      border-radius: 16px;
+      background: black;
+      margin: 18px 0;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px 18px;
+      border: 0;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .watch {
+      background: linear-gradient(135deg, #e4c66d, #b98b2f);
+      color: #20150a;
+    }
+
+    .download {
+      background: white;
+      color: #25122d;
+    }
+
+    .whatsapp {
+      background: #25d366;
+      color: white;
+    }
+
+    .facebook {
+      background: #1877f2;
+      color: white;
+    }
+
+    .instagram {
+      background: linear-gradient(
+        135deg,
+        #833ab4,
+        #fd1d1d,
+        #fcb045
+      );
+      color: white;
+    }
+
+    .warning {
+      display: none;
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 193, 7, 0.14);
+      color: #ffe39a;
+      line-height: 1.45;
+    }
+
+    .social-title {
+      margin-top: 28px;
+      font-size: 14px;
+      color: #beb5c5;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #8f8795;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <div class="logo">Pardalos Photos</div>
+    <div class="subtitle">360 VIDEO BOOTH</div>
+
+    <h1>Το βίντεό σας είναι έτοιμο!</h1>
+
+    <p class="message">
+      Πατήστε προβολή για να παρακολουθήσετε το βίντεο
+      ή λήψη για να το αποθηκεύσετε στη συσκευή σας.
+    </p>
+
+    <div id="warning" class="warning">
+      Δεν έχει προστεθεί σύνδεσμος βίντεο σε αυτή τη σελίδα.
+    </div>
+
+    <video id="videoPlayer" controls playsinline></video>
+
+    <a id="watchButton"
+       class="button watch"
+       href="#"
+       target="_blank"
+       rel="noopener">
+       ▶ Προβολή βίντεο
+    </a>
+
+    <a id="downloadButton"
+       class="button download"
+       href="#"
+       target="_blank"
+       rel="noopener">
+       ⬇ Λήψη βίντεο
+    </a>
+
+    <div class="social-title">Ακολουθήστε την Pardalos Photos</div>
+
+    <a class="button whatsapp"
+       href="https://wa.me/306946433743"
+       target="_blank"
+       rel="noopener">
+       WhatsApp
+    </a>
+
+    <a class="button facebook"
+       href="https://web.facebook.com/profile.php?id=61573114643566"
+       target="_blank"
+       rel="noopener">
+       Facebook
+    </a>
+
+    <a class="button instagram"
+       href="https://www.instagram.com/tsabickos/"
+       target="_blank"
+       rel="noopener">
+       Instagram
+    </a>
+
+    <footer>
+      Pardalos Photos &amp; Videos<br>
+      Αφάντου, Ρόδος
+    </footer>
+
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const videoUrl = params.get("video");
+
+    const player = document.getElementById("videoPlayer");
+    const watchButton = document.getElementById("watchButton");
+    const downloadButton = document.getElementById("downloadButton");
+    const warning = document.getElementById("warning");
+
+    if (videoUrl) {
+      player.src = videoUrl;
+      player.style.display = "block";
+
+      watchButton.href = videoUrl;
+      downloadButton.href = videoUrl;
+    } else {
+      warning.style.display = "block";
+      watchButton.style.display = "none";
+      downloadButton.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
