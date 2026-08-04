@@ -5,7 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Pardalos 360 Dashboard</title>
-
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a153b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pardalos 360">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/Pardalos360/service-worker.js")
+      .catch(error => {
+        console.error("Service Worker error:", error);
+      });
+  });
+}
+</script>
 <style>
 
 body{
