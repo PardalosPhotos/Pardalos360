@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Pardalos 360 Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#1b1028;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.card{
+width:90%;
+max-width:700px;
+background:#261336;
+padding:35px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(0,0,0,.5);
+}
+
+h1{
+margin-top:0;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:15px;
+font-size:16px;
+border-radius:10px;
+border:none;
+margin-top:15px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:10px;
+background:#e2b64d;
+cursor:pointer;
+}
+
+button:hover{
+background:#f3ca69;
+}
+
+textarea{
+margin-top:20px;
+width:100%;
+height:110px;
+border-radius:10px;
+padding:15px;
+font-size:15px;
+}
+
+img{
+display:block;
+margin:auto;
+margin-top:25px;
+max-width:250px;
+}
+
+.copy{
+background:#2196F3;
+color:white;
+}
+
+.open{
+background:#28a745;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Pardalos 360 Dashboard</h1>
+
+<p>Επικόλλησε εδώ το link του βίντεο από το 6thPro.</p>
+
+<input id="videoLink" placeholder="https://video360....mp4">
+
+<button onclick="generate()">ΔΗΜΙΟΥΡΓΙΑ LINK</button>
+
+<textarea id="result"></textarea>
+
+<button class="copy" onclick="copyLink()">Αντιγραφή</button>
+
+<button class="open" onclick="openLink()">Άνοιγμα</button>
+
+<img id="qr">
+
+</div>
+
+<script>
+
+let finalLink="";
+
+function generate(){
+
+let video=document.getElementById("videoLink").value.trim();
+
+finalLink="https://pardalosphotos.github.io/Pardalos360/?video="+encodeURIComponent(video);
+
+document.getElementById("result").value=finalLink;
+
+document.getElementById("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(finalLink);
+
+}
+
+function copyLink(){
+
+navigator.clipboard.writeText(finalLink);
+
+alert("Το link αντιγράφηκε.");
+
+}
+
+function openLink(){
+
+window.open(finalLink);
+
+}
+
+</script>
+
+</body>
+</html>
